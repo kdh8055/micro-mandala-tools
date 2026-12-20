@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexagon Mandala Coaster SVG Generator | Free SVG</title>
+  <meta name="description" content="Free hexagonal mandala coaster SVG generator ready for wood or slate laser engraving." />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
+    .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
+    .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .unit-toggle button.active { background: #38bdf8; color: #05131c; }
+    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
+    input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
+    .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .dl-btn:hover { opacity: 0.9; }
+    .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
+    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .preview svg { max-width: 100%; height: auto; }
+    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Hexagon Mandala Coaster SVG Generator</h1>
+    <p class="sub">Generate exact laser-ready mandalas, sacred geometry coasters, and hexagonal wall art SVGs in seconds. 100% browser-based.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="unit-toggle" role="group" aria-label="Measurement Unit">
+          <button type="button" id="btnMm" class="active">mm</button>
+          <button type="button" id="btnIn">in (inch)</button>
+        </div>
+
+        <label for="pattern">Pattern Style</label>
+        <select id="pattern">
+          <option value="mandala" selected>Sacred Mandala Petals</option>
+          <option value="spiral">Fibonacci Geometric Spiral</option>
+          <option value="hexgrid">Hexagonal Hive Grid</option>
+          <option value="starburst">Radial Starburst Lines</option>
+        </select>
+
+        <label for="shape">Outer Frame Shape</label>
+        <select id="shape">
+          <option value="circle">Circle (Coaster / Ornament)</option>
+          <option value="hexagon" selected>Hexagon (Modern Coaster)</option>
+          <option value="square">Rounded Square</option>
+        </select>
+
+        <label for="size"><span id="lblSize">Diameter / Width (mm)</span></label>
+        <input id="size" type="number" step="any" value="100" min="20" />
+
+        <label for="layers">Symmetry / Petals Count</label>
+        <input id="layers" type="number" value="12" min="6" max="36" />
+
+        <label for="rings">Inner Rings / Density</label>
+        <input id="rings" type="number" value="4" min="1" max="10" />
+
+        <button class="dl-btn" id="dl">Download Laser SVG</button>
+        <div class="note">Red stroke (#ff0000) = Outer Cut · Blue stroke (#0055ff) = Engrave / Score. Ready for LightBurn, Glowforge, xTool &amp; Cricut.</div>
+      </div>
+
+      <div class="card">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;font-size:12px;line-height:1.8;color:#9aa3b2;"><strong>More Free Coaster &amp; Wall Art SVGs:</strong> <a href="/templates/sacred-mandala-coaster-svg.html" style="color:#38bdf8;text-decoration:none;">Sacred Mandala Coaster SVG</a> · <a href="/templates/hexagon-mandala-coaster-svg.html" style="color:#38bdf8;text-decoration:none;">Hexagon Mandala Coaster SVG</a> · <a href="/templates/square-mandala-coaster-svg.html" style="color:#38bdf8;text-decoration:none;">Square Mandala Coaster SVG</a> · <a href="/templates/wall-art-mandala-200mm-svg.html" style="color:#38bdf8;text-decoration:none;">200mm Mandala Wall Art SVG</a> · <a href="/templates/large-mandala-wall-art-300mm.html" style="color:#38bdf8;text-decoration:none;">300mm Large Mandala Wall Art SVG</a> · <a href="/templates/hex-honeycomb-coaster-svg.html" style="color:#38bdf8;text-decoration:none;">Hexagon Honeycomb Coaster SVG</a> · <a href="/templates/round-honeycomb-wall-art-svg.html" style="color:#38bdf8;text-decoration:none;">Round Honeycomb Wall Art SVG</a> · <a href="/templates/square-hex-grid-trivet-svg.html" style="color:#38bdf8;text-decoration:none;">Square Hex Grid Trivet SVG</a> · <a href="/templates/fibonacci-spiral-coaster-svg.html" style="color:#38bdf8;text-decoration:none;">Fibonacci Spiral Coaster SVG</a> · <a href="/templates/spiral-wall-art-decor-svg.html" style="color:#38bdf8;text-decoration:none;">Geometric Spiral Wall Art SVG</a> · <a href="/templates/starburst-coaster-svg-free.html" style="color:#38bdf8;text-decoration:none;">Starburst Geometric Coaster SVG</a> · <a href="/templates/starburst-ornament-svg.html" style="color:#38bdf8;text-decoration:none;">Starburst Christmas Ornament SVG</a> · <a href="/templates/hexagon-starburst-wall-art.html" style="color:#38bdf8;text-decoration:none;">Hexagon Starburst Wall Art SVG</a> · <a href="/templates/slate-coaster-mandala-svg.html" style="color:#38bdf8;text-decoration:none;">Slate Coaster Mandala Engraving SVG</a> · <a href="/templates/cork-coaster-pattern-svg.html" style="color:#38bdf8;text-decoration:none;">Cork Coaster Laser Pattern SVG</a> · <a href="/templates/bamboo-trivet-mandala-svg.html" style="color:#38bdf8;text-decoration:none;">Bamboo Trivet Mandala SVG</a> · <a href="/templates/geometric-bookmark-motif-svg.html" style="color:#38bdf8;text-decoration:none;">Geometric Mandala Motif SVG</a> · <a href="/templates/minimal-line-wall-art-svg.html" style="color:#38bdf8;text-decoration:none;">Minimalist Radial Wall Art SVG</a> · <a href="/templates/sacred-geometry-ornament-svg.html" style="color:#38bdf8;text-decoration:none;">Sacred Geometry Ornament SVG</a> · <a href="/templates/custom-laser-coaster-svg-free.html" style="color:#38bdf8;text-decoration:none;">Custom Laser Cut Coaster SVG Maker</a></div>
+    <!-- Future AdSense / Gumroad slot -->
+    <div class="monetize-box">
+      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
+        Need 30+ Ready-to-Cut Coaster &amp; Wall Art SVGs?
+      </div>
+      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
+        Also try our free <a href="https://micro-svg-tools.kdh8055.workers.dev/" target="_blank" rel="noopener" style="color:#38bdf8;">Laser Cut Box SVG Generator &rarr;</a>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
+          Tip via PayPal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MM_PER_IN = 25.4;
+    let unit = "mm";
+
+    const patEl = document.getElementById("pattern");
+    const shapeEl = document.getElementById("shape");
+    const sizeEl = document.getElementById("size");
+    const layersEl = document.getElementById("layers");
+    const ringsEl = document.getElementById("rings");
+    const btnMm = document.getElementById("btnMm");
+    const btnIn = document.getElementById("btnIn");
+    const previewEl = document.getElementById("preview");
+
+    function setUnit(nextUnit) {
+      if (unit === nextUnit) return;
+      const factor = nextUnit === "in" ? (1 / MM_PER_IN) : MM_PER_IN;
+      const val = parseFloat(sizeEl.value);
+      if (!isNaN(val)) {
+        sizeEl.value = (val * factor).toFixed(nextUnit === "in" ? 2 : 1).replace(/\.0$/, "");
+      }
+      unit = nextUnit;
+      btnMm.classList.toggle("active", unit === "mm");
+      btnIn.classList.toggle("active", unit === "in");
+      document.getElementById("lblSize").textContent = `Diameter / Width (${unit === "in" ? "in" : "mm"})`;
+      render();
+    }
+
+    btnMm.addEventListener("click", () => setUnit("mm"));
+    btnIn.addEventListener("click", () => setUnit("in"));
+
+    function toMm(val) {
+      const n = parseFloat(val) || 0;
+      return unit === "in" ? n * MM_PER_IN : n;
+    }
+
+    function buildOuterFrame(cx, cy, r, shape) {
+      if (shape === "circle") {
+        return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" />`;
+      }
+      if (shape === "square") {
+        const s = r * 2;
+        return `<rect x="${(cx - r).toFixed(2)}" y="${(cy - r).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${(r * 0.12).toFixed(2)}" />`;
+      }
+      // hexagon
+      let pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
+      }
+      return `<polygon points="${pts.join(" ")}" />`;
+    }
+
+    function buildPattern(cx, cy, r, pat, count, rings) {
+      const innerR = r * 0.86;
+      let out = [];
+      if (pat === "mandala") {
+        for (let k = 1; k <= rings; k++) {
+          const cr = (innerR / rings) * k;
+          const pr = cr * 0.55;
+          for (let i = 0; i < count; i++) {
+            const ang = (Math.PI * 2 / count) * i + (k % 2 ? Math.PI / count : 0);
+            const px = cx + Math.cos(ang) * (cr * 0.55);
+            const py = cy + Math.sin(ang) * (cr * 0.55);
+            out.push(`<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="${pr.toFixed(2)}" />`);
+          }
+        }
+        out.push(`<circle cx="${cx}" cy="${cy}" r="${innerR.toFixed(2)}" />`);
+      } else if (pat === "spiral") {
+        const total = count * rings * 2;
+        let d = "";
+        for (let i = 0; i < total; i++) {
+          const t = i / total;
+          const ang = i * (Math.PI * 2 / count) * 1.15;
+          const rr = innerR * t;
+          const x = cx + Math.cos(ang) * rr;
+          const y = cy + Math.sin(ang) * rr;
+          d += (i === 0 ? `M ${x.toFixed(2)} ${y.toFixed(2)}` : ` L ${x.toFixed(2)} ${y.toFixed(2)}`);
+        }
+        out.push(`<path d="${d}" />`);
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 / count) * i;
+          out.push(`<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang) * innerR).toFixed(2)}" y2="${(cy + Math.sin(ang) * innerR).toFixed(2)}" />`);
+        }
+      } else if (pat === "hexgrid") {
+        const step = innerR / Math.max(2, rings);
+        const hr = step * 0.48;
+        for (let q = -rings; q <= rings; q++) {
+          for (let s = -rings; s <= rings; s++) {
+            const x = cx + step * (Math.sqrt(3) * q + Math.sqrt(3) / 2 * s) * 0.6;
+            const y = cy + step * (3 / 2 * s) * 0.6;
+            if (Math.hypot(x - cx, y - cy) + hr <= innerR) {
+              let pts = [];
+              for (let i = 0; i < 6; i++) {
+                const a = (Math.PI / 3) * i;
+                pts.push(`${(x + hr * Math.cos(a)).toFixed(2)},${(y + hr * Math.sin(a)).toFixed(2)}`);
+              }
+              out.push(`<polygon points="${pts.join(" ")}" />`);
+            }
+          }
+        }
+      } else {
+        // starburst
+        for (let k = 1; k <= rings; k++) {
+          const cr = (innerR / rings) * k;
+          out.push(`<circle cx="${cx}" cy="${cy}" r="${cr.toFixed(2)}" />`);
+        }
+        for (let i = 0; i < count * 2; i++) {
+          const ang = (Math.PI / count) * i;
+          const rStart = i % 2 === 0 ? innerR * 0.12 : innerR * 0.35;
+          out.push(`<line x1="${(cx + Math.cos(ang) * rStart).toFixed(2)}" y1="${(cy + Math.sin(ang) * rStart).toFixed(2)}" x2="${(cx + Math.cos(ang) * innerR).toFixed(2)}" y2="${(cy + Math.sin(ang) * innerR).toFixed(2)}" />`);
+        }
+      }
+      return out.join("\n    ");
+    }
+
+    function buildSVG() {
+      const size = Math.max(20, toMm(sizeEl.value));
+      const pad = 6;
+      const total = size + pad * 2;
+      const cx = total / 2;
+      const cy = total / 2;
+      const r = size / 2;
+      const pat = patEl.value;
+      const shape = shapeEl.value;
+      const count = Math.max(6, Math.min(36, parseInt(layersEl.value, 10) || 12));
+      const rings = Math.max(1, Math.min(10, parseInt(ringsEl.value, 10) || 4));
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${total.toFixed(1)}mm" height="${total.toFixed(1)}mm" viewBox="0 0 ${total.toFixed(1)} ${total.toFixed(1)}">
+  <g id="OUTER_CUT" fill="none" stroke="#ff0000" stroke-width="0.35">
+    ${buildOuterFrame(cx, cy, r, shape)}
+  </g>
+  <g id="ENGRAVE_PATTERN" fill="none" stroke="#0055ff" stroke-width="0.3">
+    ${buildPattern(cx, cy, r, pat, count, rings)}
+  </g>
+</svg>`;
+    }
+
+    function render() {
+      previewEl.innerHTML = buildSVG();
+    }
+
+    [patEl, shapeEl, sizeEl, layersEl, ringsEl].forEach(el => el.addEventListener("input", render));
+    render();
+
+    document.getElementById("dl").addEventListener("click", () => {
+      const svg = buildSVG();
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const sz = Math.round(toMm(sizeEl.value));
+      a.download = `${patEl.value}-${shapeEl.value}-${sz}mm.svg`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
