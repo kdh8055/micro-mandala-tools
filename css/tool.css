@@ -1,0 +1,383 @@
+/* Micro Studio — 4호기 Geometric Coaster & Wall Art SVG Generator (tool-specific only) */
+
+/* 1. Visual 5-Card Quick Preset Strip (instant product identity) */
+.preset-active-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.preset-pic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 58px;
+  padding: 5px 2px 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-input);
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+}
+
+.preset-pic-card svg {
+  width: 31px;
+  height: 31px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.preset-pic-card .ic-cut {
+  stroke: #dc2626;
+  opacity: 0.72;
+  transition: opacity 0.14s ease;
+}
+
+.preset-pic-card .ic-eng {
+  stroke: var(--text-sub);
+  opacity: 0.75;
+  transition: stroke 0.14s ease, opacity 0.14s ease;
+}
+
+.preset-pic-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.preset-check {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--blue);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.preset-pic-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.preset-pic-card:active {
+  transform: scale(0.96);
+}
+
+.preset-pic-card.active {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  box-shadow: 0 0 0 1px var(--blue-border);
+}
+
+.preset-pic-card.active .ic-cut {
+  opacity: 1;
+}
+
+.preset-pic-card.active .ic-eng {
+  stroke: var(--blue);
+  opacity: 1;
+}
+
+.preset-pic-card.active .preset-pic-lbl {
+  color: var(--blue-dark, var(--blue));
+}
+
+[data-theme="dark"] .preset-pic-card.active .preset-pic-lbl {
+  color: #93c5fd;
+}
+
+.preset-pic-card.active .preset-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 2. Compact Outer Frame Shape Icon Bar (Blue Accent — separates Frame vs Dark-Gray Pattern) */
+.section-head-frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.shape-icon-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.shape-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 23px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.shape-icon-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.shape-icon-btn:hover {
+  background: var(--surface-input);
+  color: var(--text);
+}
+
+.shape-icon-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.28);
+}
+
+/* 3. Rotation Arrow Stepper Icons */
+.rot-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.rot-step-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* 4. Zero-Jump Locked Label Rows & Disabled States */
+.controls .field-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 18px;
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+.controls .field-head-row label {
+  margin: 0 !important;
+  line-height: 18px;
+}
+
+.rot-reset-btn {
+  height: 17px !important;
+  min-height: 17px !important;
+  padding: 0 6px !important;
+  line-height: 15px !important;
+  font-size: 9.5px !important;
+}
+
+.is-invisible {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.field.is-disabled,
+.check-row.is-disabled {
+  opacity: 0.45;
+  transition: opacity 0.16s ease;
+}
+
+.field.is-disabled .num-stepper,
+.field.is-disabled .seg,
+.field.is-disabled input,
+.field.is-disabled button,
+.check-row.is-disabled,
+.check-row.is-disabled input {
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.disabled-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* 5. Floating Canvas Overflow Warning Pill (Zero Sidebar Layout Jump!) */
+.workspace {
+  position: relative;
+}
+
+.canvas-warn-pill {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 251, 235, 0.96);
+  border: 1.5px solid #f59e0b;
+  color: #b45309;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .canvas-warn-pill {
+  background: rgba(46, 31, 10, 0.95);
+  border-color: #d97706;
+  color: #fcd34d;
+}
+
+.canvas-warn-icon {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .canvas-warn-pill {
+    top: 96px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 10px;
+  }
+}
+
+/* 6. Laser Layer Legend Strip (100% aligned with 1호기 Laser Cut Box & 3호기 Dieline) */
+.layer-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+  color: var(--text-sub);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch.cut {
+  background: #ff0000;
+}
+
+.legend-swatch.engrave {
+  background: #0055ff;
+}
+
+/* 7. Toolbar Sheet / Fit Badge */
+.bed-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bed-badge.warn {
+  background: var(--amber-bg, #fffbeb);
+  border-color: var(--amber-border, #f59e0b);
+  color: var(--amber, #b45309);
+}
+
+@media (max-width: 1280px) {
+  .bed-badge {
+    display: none;
+  }
+}
+
+/* Crisp SVG rendering inside sheet-page */
+#sheetPage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Download arrow icon inside buttons */
+.dl-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .modal-promo-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .modal-promo-links {
+    width: 100%;
+  }
+  .modal-promo-links .promo-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

@@ -1,252 +1,672 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
-  <title>Free Geometric Coaster &amp; Wall Art SVG Generator (Laser Cut)</title>
-  <meta name="description" content="Generate custom geometric coasters, mandala wall art, and decorative laser cut SVG patterns in mm or inches. Free browser-based download for Glowforge, xTool, and LightBurn." />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
-    h1 { font-size: 28px; margin: 0 0 8px; }
-    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
-    .grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
-    .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
-    .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .unit-toggle button.active { background: #38bdf8; color: #05131c; }
-    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
-    input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
-    .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .dl-btn:hover { opacity: 0.9; }
-    .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
-    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
-    .preview svg { max-width: 100%; height: auto; }
-    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
-  </style>
+  <title>Geometric Coaster &amp; Wall Art SVG Generator — Micro Studio</title>
+  <meta name="description" content="Generate precision laser-ready mandala coasters, sacred geometry trivets, star ornaments, honeycomb &amp; triangle grids, and wall art in mm or inches. Export 1:1 PDF, 300dpi JPG, Editable &amp; Outline SVG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/micro-core.css" />
+  <link rel="stylesheet" href="css/tool.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.5.0/dist/svg2pdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="js/micro-shell.js" defer></script>
+  <script src="js/micro-export.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Geometric Coaster &amp; Wall Art SVG Generator</h1>
-    <p class="sub">Generate exact laser-ready mandalas, sacred geometry coasters, and hexagonal wall art SVGs in seconds. 100% browser-based.</p>
-
-    <div class="grid">
-      <div class="card">
-        <div class="unit-toggle" role="group" aria-label="Measurement Unit">
-          <button type="button" id="btnMm" class="active">mm</button>
-          <button type="button" id="btnIn">in (inch)</button>
+  <div class="app" id="appRoot" data-ui-mode="basic">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-top-row">
+          <div class="brand-studio">
+            <svg class="brand-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+            <span class="brand-studio-name">Micro Studio</span>
+          </div>
+          <div class="brand-right">
+            <div class="lang-bar" id="langBar" role="group" aria-label="Language">
+              <button type="button" class="lang-btn active" data-lang="en" title="English" aria-label="English">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><g fill="#b91c1c"><rect y="0" width="18" height="1.2"/><rect y="2.4" width="18" height="1.2"/><rect y="4.8" width="18" height="1.2"/><rect y="7.2" width="18" height="1.2"/><rect y="9.6" width="18" height="1.2"/></g><rect width="8" height="6.4" fill="#1e3a8a"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="4" cy="1.8" r=".55"/><circle cx="6" cy="1.8" r=".55"/><circle cx="3" cy="3.2" r=".55"/><circle cx="5" cy="3.2" r=".55"/><circle cx="2" cy="4.6" r=".55"/><circle cx="4" cy="4.6" r=".55"/><circle cx="6" cy="4.6" r=".55"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ko" title="한국어" aria-label="한국어">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="2.7" fill="#dc2626"/><path d="M9 6 A1.35 1.35 0 0 1 6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 0 9 6 Z" fill="#1d4ed8"/><path d="M6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 1 9 6 A1.35 1.35 0 0 0 6.3 6 Z" fill="#1d4ed8"/><g stroke="#111827" stroke-width="0.65"><line x1="3.4" y1="3.4" x2="5.1" y2="2.0"/><line x1="3.9" y1="4.0" x2="5.6" y2="2.6"/><line x1="12.9" y1="2.0" x2="14.6" y2="3.4"/><line x1="12.4" y1="2.6" x2="14.1" y2="4.0"/><line x1="3.4" y1="8.6" x2="5.1" y2="10.0"/><line x1="3.9" y1="8.0" x2="5.6" y2="9.4"/><line x1="12.9" y1="10.0" x2="14.6" y2="8.6"/><line x1="12.4" y1="9.4" x2="14.1" y2="8.0"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ja" title="日本語" aria-label="日本語">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3.2" fill="#dc2626"/></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="zh" title="中文" aria-label="中文">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#dc2626"/><polygon points="4.1,1.6 4.7,3.4 6.5,3.4 5.0,4.5 5.6,6.3 4.1,5.2 2.6,6.3 3.2,4.5 1.7,3.4 3.5,3.4" fill="#facc15"/><g fill="#facc15"><circle cx="7.8" cy="2.1" r=".5"/><circle cx="9.0" cy="3.3" r=".5"/><circle cx="9.0" cy="5.0" r=".5"/><circle cx="7.8" cy="6.1" r=".5"/></g></svg>
+              </button>
+            </div>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <button type="button" class="theme-btn" id="btnThemeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+              <svg class="icon-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 11.1A6.5 6.5 0 0 1 6.9 3.2a6.5 6.5 0 1 0 7.9 7.9Z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9 13 5M5 13l-1.1 1.1"/></svg>
+            </button>
+          </div>
         </div>
+        <div class="brand-title-block">
+          <h1 data-i18n="title">Geometric Coaster &amp; Wall Art</h1>
+          <p class="brand-sub" data-i18n="subtitle">Laser-ready mandala &amp; sacred geometry SVG generator</p>
+        </div>
+      </header>
 
-        <label for="pattern">Pattern Style</label>
-        <select id="pattern">
-          <option value="mandala">Sacred Mandala Petals</option>
-          <option value="spiral">Fibonacci Geometric Spiral</option>
-          <option value="hexgrid">Hexagonal Hive Grid</option>
-          <option value="starburst">Radial Starburst Lines</option>
-        </select>
-
-        <label for="shape">Outer Frame Shape</label>
-        <select id="shape">
-          <option value="circle">Circle (Coaster / Ornament)</option>
-          <option value="hexagon">Hexagon (Modern Coaster)</option>
-          <option value="square">Rounded Square</option>
-        </select>
-
-        <label for="size"><span id="lblSize">Diameter / Width (mm)</span></label>
-        <input id="size" type="number" step="any" value="100" min="20" />
-
-        <label for="layers">Symmetry / Petals Count</label>
-        <input id="layers" type="number" value="12" min="6" max="36" />
-
-        <label for="rings">Inner Rings / Density</label>
-        <input id="rings" type="number" value="4" min="1" max="10" />
-
-        <button class="dl-btn" id="dl">Download Laser SVG</button>
-        <div class="note">Red stroke (#ff0000) = Outer Cut · Blue stroke (#0055ff) = Engrave / Score. Ready for LightBurn, Glowforge, xTool &amp; Cricut.</div>
+      <!-- Slim Title-Bottom Promo Strip -->
+      <div class="gumroad-promo">
+        <div class="promo-hook">
+          <strong data-i18n="promoTitle">Need 30+ Ready-to-Cut Designs?</strong>
+          <span class="promo-tag">SVG · AI · PDF</span>
+        </div>
+        <div class="promo-actions">
+          <a href="https://kdhorizon20.gumroad.com/l/qzcuiq" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="promoGumroad">Master Pack · $3.99 →</a>
+          <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="promoPaypal">PayPal ♥</a>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="preview" id="preview"></div>
+      <!-- Mode Tabs (Chrome Folder Tabs — unified with 1호기) -->
+      <div class="mode-tabs" id="modeTabs" role="tablist">
+        <button type="button" class="mode-tab active" data-val="basic" role="tab" aria-selected="true" data-i18n="modeBasic">Basic Mode</button>
+        <button type="button" class="mode-tab" data-val="detail" role="tab" aria-selected="false" data-i18n="modeDetail">Detail Mode</button>
       </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <!-- Quick Presets -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="secPresets">Quick Presets</span>
+            <span class="preset-active-tag" id="activePresetTag">Round Coaster · 100mm</span>
+          </div>
+          <div class="preset-grid-5" id="presetGrid">
+            <!-- 1. Round Coaster -->
+            <button type="button" class="preset-pic-card active" data-preset="roundCoaster" data-i18n-title="preRoundCoaster" title="Round Coaster" aria-pressed="true">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle class="ic-cut" cx="18" cy="18" r="14.5" stroke-width="1.35"/>
+                <circle class="ic-eng" cx="18" cy="18" r="11.2" stroke-width="0.95"/>
+                <path class="ic-eng" d="M18 8.5 C20.4 12.5 20.4 15.5 18 18 C15.6 15.5 15.6 12.5 18 8.5 Z M18 27.5 C20.4 23.5 20.4 20.5 18 18 C15.6 20.5 15.6 23.5 18 27.5 Z M8.5 18 C12.5 15.6 15.5 15.6 18 18 C15.5 20.4 12.5 20.4 8.5 18 Z M27.5 18 C23.5 15.6 20.5 15.6 18 18 C20.5 20.4 23.5 20.4 27.5 18 Z" stroke-width="0.95"/>
+                <circle class="ic-eng" cx="18" cy="18" r="2.6" stroke-width="0.95"/>
+              </svg>
+              <span class="preset-pic-lbl" data-i18n="preShortCoaster">Coaster</span>
+              <span class="preset-check" aria-hidden="true">✓</span>
+            </button>
+
+            <!-- 2. Hex Coaster -->
+            <button type="button" class="preset-pic-card" data-preset="hexCoaster" data-i18n-title="preHexCoaster" title="Hex Coaster" aria-pressed="false">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <polygon class="ic-cut" points="32.5,18 25.25,30.5 10.75,30.5 3.5,18 10.75,5.5 25.25,5.5" stroke-width="1.35" stroke-linejoin="round"/>
+                <polygon class="ic-eng" points="21.2,18 19.6,20.8 16.4,20.8 14.8,18 16.4,15.2 19.6,15.2" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="21.2,11.6 19.6,14.4 16.4,14.4 14.8,11.6 16.4,8.8 19.6,8.8" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="21.2,24.4 19.6,27.2 16.4,27.2 14.8,24.4 16.4,21.6 19.6,21.6" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="26.8,14.8 25.2,17.6 22,17.6 20.4,14.8 22,12 25.2,12" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="15.6,14.8 14,17.6 10.8,17.6 9.2,14.8 10.8,12 14,12" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="26.8,21.2 25.2,24 22,24 20.4,21.2 22,18.4 25.2,18.4" stroke-width="0.95"/>
+                <polygon class="ic-eng" points="15.6,21.2 14,24 10.8,24 9.2,21.2 10.8,18.4 14,18.4" stroke-width="0.95"/>
+              </svg>
+              <span class="preset-pic-lbl" data-i18n="preShortHex">Hex</span>
+              <span class="preset-check" aria-hidden="true">✓</span>
+            </button>
+
+            <!-- 3. Star Ornament -->
+            <button type="button" class="preset-pic-card" data-preset="ornament" data-i18n-title="preOrnament" title="Star Ornament" aria-pressed="false">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <polygon class="ic-cut" points="18,3.2 22.1,12.5 32.1,13.5 24.5,20.2 26.7,30.1 18,24.9 9.3,30.1 11.5,20.2 3.9,13.5 13.9,12.5" stroke-width="1.35" stroke-linejoin="round"/>
+                <circle class="ic-cut" cx="18" cy="8.4" r="1.45" stroke-width="1.15"/>
+                <circle class="ic-eng" cx="18" cy="18.5" r="4.8" stroke-width="0.95"/>
+                <circle class="ic-eng" cx="18" cy="18.5" r="2.0" stroke-width="0.95"/>
+              </svg>
+              <span class="preset-pic-lbl" data-i18n="preShortOrnament">Ornament</span>
+              <span class="preset-check" aria-hidden="true">✓</span>
+            </button>
+
+            <!-- 4. Square Trivet (Triangular Grid) -->
+            <button type="button" class="preset-pic-card" data-preset="trivet" data-i18n-title="preTrivet" title="Trivet 180mm" aria-pressed="false">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect class="ic-cut" x="4" y="4" width="28" height="28" rx="4.5" stroke-width="1.35"/>
+                <polygon class="ic-eng" points="18,8.5 26.5,23.5 9.5,23.5" stroke-width="0.95" stroke-linejoin="round"/>
+                <polygon class="ic-eng" points="18,27.5 26.5,12.5 9.5,12.5" stroke-width="0.95" stroke-linejoin="round"/>
+                <line class="ic-eng" x1="13.75" y1="16" x2="22.25" y2="16" stroke-width="0.85"/>
+                <line class="ic-eng" x1="13.75" y1="20" x2="22.25" y2="20" stroke-width="0.85"/>
+              </svg>
+              <span class="preset-pic-lbl" data-i18n="preShortTrivet">Trivet</span>
+              <span class="preset-check" aria-hidden="true">✓</span>
+            </button>
+
+            <!-- 5. Wall Art -->
+            <button type="button" class="preset-pic-card" data-preset="wallArt" data-i18n-title="preWallArt" title="Wall Art 250mm" aria-pressed="false">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <polygon class="ic-cut" points="12.2,4 23.8,4 32,12.2 32,23.8 23.8,32 12.2,32 4,23.8 4,12.2" stroke-width="1.35" stroke-linejoin="round"/>
+                <circle class="ic-eng" cx="18" cy="18" r="10.5" stroke-width="0.95"/>
+                <circle class="ic-eng" cx="18" cy="18" r="6.5" stroke-width="0.9"/>
+                <path class="ic-eng" d="M18 7.5 Q25 11.5 28.5 18 M28.5 18 Q24.5 25 18 28.5 M18 28.5 Q11 24.5 7.5 18 M7.5 18 Q11.5 11 18 7.5" stroke-width="0.9"/>
+                <circle class="ic-eng" cx="18" cy="18" r="2.2" stroke-width="0.95"/>
+              </svg>
+              <span class="preset-pic-lbl" data-i18n="preShortWallArt">Wall Art</span>
+              <span class="preset-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pattern & Outer Frame -->
+        <section class="section">
+          <div class="section-head section-head-frame">
+            <span class="section-label" data-i18n="secPattern">Pattern &amp; Frame</span>
+            <div class="shape-icon-bar" id="shapeSeg" role="group" aria-label="Outer Frame Shape">
+              <button type="button" class="shape-icon-btn active" data-val="circle" data-i18n-title="shapeCircle" title="Circle" aria-label="Circle" aria-pressed="true">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/></svg>
+              </button>
+              <button type="button" class="shape-icon-btn" data-val="hexagon" data-i18n-title="shapeHex" title="Hexagon" aria-label="Hexagon" aria-pressed="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="15.3,9 12.15,14.46 5.85,14.46 2.7,9 5.85,3.54 12.15,3.54"/></svg>
+              </button>
+              <button type="button" class="shape-icon-btn" data-val="octagon" data-i18n-title="shapeOct" title="Octagon" aria-label="Octagon" aria-pressed="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="6.4,2.7 11.6,2.7 15.3,6.4 15.3,11.6 11.6,15.3 6.4,15.3 2.7,11.6 2.7,6.4"/></svg>
+              </button>
+              <button type="button" class="shape-icon-btn" data-val="square" data-i18n-title="shapeSquare" title="Rounded Square" aria-label="Rounded Square" aria-pressed="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.1" y="3.1" width="11.8" height="11.8" rx="2.5"/></svg>
+              </button>
+              <button type="button" class="shape-icon-btn" data-val="star" data-i18n-title="shapeStar" title="5-Point Star" aria-label="5-Point Star" aria-pressed="false">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><polygon points="9,2.2 11.05,6.65 15.9,7.2 12.25,10.55 13.25,15.4 9,12.9 4.75,15.4 5.75,10.55 2.1,7.2 6.95,6.65"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="chip-grid cols-2" id="patternGrid">
+            <button type="button" class="chip active" data-pattern="mandala" data-i18n="patMandala">Sacred Mandala</button>
+            <button type="button" class="chip" data-pattern="lotus" data-i18n="patLotus">Lotus Petals</button>
+            <button type="button" class="chip" data-pattern="sacred" data-i18n="patSacred">Flower of Life</button>
+            <button type="button" class="chip" data-pattern="polygons" data-i18n="patPolygons">Nested Polygons</button>
+            <button type="button" class="chip" data-pattern="hexgrid" data-i18n="patHexgrid">Hex Hive Grid</button>
+            <button type="button" class="chip" data-pattern="trigrid" data-i18n="patTrigrid">Triangular Grid</button>
+            <button type="button" class="chip" data-pattern="spiral" data-i18n="patSpiral">Fibonacci Spiral</button>
+            <button type="button" class="chip" data-pattern="starburst" data-i18n="patStarburst">Radial Starburst</button>
+          </div>
+        </section>
+
+        <!-- Dimensions & Density -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="secDimensions">Dimensions &amp; Density</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label data-i18n="lblUnit">Unit</label>
+              <div class="seg" id="unitSeg" role="group">
+                <button type="button" class="active" data-val="mm">mm</button>
+                <button type="button" data-val="in">in (inch)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inpSize" data-i18n="lblSize">Diameter / Width</label>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpSize" min="20" max="600" step="5" value="100" />
+                  <span class="num-unit" id="sizeUnitLabel">mm</span>
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Left stepper: Symmetry/Petals (or Polygon Sides, or disabled on Flower of Life) -->
+            <div class="field" id="fieldLayers">
+              <div class="field-head-row">
+                <label for="inpLayers" id="lblLayersEl" data-i18n="lblLayers">Symmetry / Petals</label>
+                <span class="disabled-pill is-invisible" id="pillLayersFixed" data-i18n="tagFixed">Fixed</span>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpLayers" min="6" max="36" step="2" value="12" />
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+
+            <!-- Swapped in automatically for Grid patterns (Hex Hive / Triangular Grid): Cell Gap -->
+            <div class="field" id="fieldCellGap" hidden>
+              <div class="field-head-row">
+                <label for="inpCellGap" data-i18n="lblCellGap">Cell Gap</label>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpCellGap" min="0.8" max="10" step="0.2" value="2.2" />
+                  <span class="num-unit" id="gapUnitLabel">mm</span>
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head-row">
+                <label for="inpRings" id="lblRingsEl" data-i18n="lblRings">Inner Rings</label>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpRings" min="1" max="10" step="1" value="4" />
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pattern Style (Detail Mode — Internal Artwork Tuning) -->
+        <section class="section detail-only">
+          <div class="section-head">
+            <span class="section-label" data-i18n="secPatternStyle">Pattern Style</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <div class="field-head-row">
+                <label for="inpRotation" data-i18n="lblRotation">Rotation</label>
+                <button type="button" class="mini-link-btn rot-reset-btn is-invisible" id="btnResetRot" data-i18n="btnResetRot">0° Reset</button>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpRotation" min="-360" max="360" step="1" value="0" />
+                  <span class="num-unit">°</span>
+                </div>
+                <button type="button" class="step-btn rot-step-btn" data-step="-1" title="-1°" aria-label="Rotate Left">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 5 12.2"/><path d="M3.5 3.2v3.3h3.3"/></svg>
+                </button>
+                <button type="button" class="step-btn rot-step-btn" data-step="1" title="+1°" aria-label="Rotate Right">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6.5A5 5 0 1 0 11 12.2"/><path d="M12.5 3.2v3.3H9.2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field" id="fieldPolyTwist">
+              <div class="field-head-row">
+                <label for="inpPolyTwist" data-i18n="lblPolyTwist">Layer Twist</label>
+                <button type="button" class="mini-link-btn rot-reset-btn is-invisible" id="btnResetTwist" data-i18n="btnResetRot">0° Reset</button>
+                <span class="disabled-pill is-invisible" id="pillTwistNA" data-i18n="tagNA">N/A</span>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpPolyTwist" min="0" max="45" step="1" value="15" />
+                  <span class="num-unit">°</span>
+                </div>
+                <button type="button" class="step-btn rot-step-btn" data-step="-1" title="-1°" aria-label="Decrease Twist">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 5 12.2"/><path d="M3.5 3.2v3.3h3.3"/></svg>
+                </button>
+                <button type="button" class="step-btn rot-step-btn" data-step="1" title="+1°" aria-label="Increase Twist">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6.5A5 5 0 1 0 11 12.2"/><path d="M12.5 3.2v3.3H9.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" id="fieldCenter">
+            <div class="field-head-row">
+              <label data-i18n="lblCenter">Center Motif</label>
+              <span class="disabled-pill is-invisible" id="pillCenterFixed" data-i18n="tagNA">N/A</span>
+            </div>
+            <div class="seg" id="centerSeg" role="group">
+              <button type="button" data-val="off" data-i18n="centerOff">Off</button>
+              <button type="button" class="active" data-val="auto" data-i18n="centerAuto">Rosette</button>
+              <button type="button" data-val="star" data-i18n="centerStar">Star</button>
+              <button type="button" data-val="open" data-i18n="centerOpen">Open</button>
+            </div>
+          </div>
+
+          <!-- Starburst-only element toggles -->
+          <div class="sub-box" id="starburstOptBox" hidden>
+            <div class="field">
+              <div class="field-head-row">
+                <label data-i18n="lblStarburstParts">Starburst Elements</label>
+              </div>
+              <div class="chip-grid cols-3" id="starburstToggleGrid">
+                <button type="button" class="chip active" data-sb="rings" data-i18n="sbRings">Rings</button>
+                <button type="button" class="chip active" data-sb="rays" data-i18n="sbRays">Rays</button>
+                <button type="button" class="chip active" data-sb="star" data-i18n="sbStar">Star</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Frame & Border (Detail Mode — Margin, Border Gap, Edge Fill, Outer Ring & Hanging Hole) -->
+        <section class="section detail-only">
+          <div class="section-head">
+            <span class="section-label" data-i18n="secFrameBorder">Frame &amp; Border</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <div class="field-head-row">
+                <label for="inpMargin" data-i18n="lblMargin">Frame Margin</label>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpMargin" min="2" max="35" step="0.5" value="5" />
+                  <span class="num-unit" id="marginUnitLabel">mm</span>
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+            <div class="field" id="fieldBorderGap">
+              <div class="field-head-row">
+                <label for="inpBorderGap" data-i18n="lblBorderGap">Outer Border</label>
+                <button type="button" class="mini-link-btn rot-reset-btn is-invisible" id="btnFlushBorder" data-i18n="btnBorderOff">0 Off</button>
+              </div>
+              <div class="num-stepper">
+                <div class="num-input-wrap">
+                  <input type="number" id="inpBorderGap" min="0" max="3.8" step="0.5" value="2" />
+                  <span class="num-unit" id="borderGapUnitLabel">mm</span>
+                </div>
+                <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="check-list">
+            <label class="check-row" id="rowGridFill">
+              <input type="checkbox" id="chkGridFill" checked />
+              <span class="check-row-text" data-i18n="optGridFill">Edge Fill (Trim to Frame)</span>
+              <span class="check-row-tag" data-i18n="tagFill">Fill</span>
+            </label>
+            <label class="check-row" id="rowOuterRing">
+              <input type="checkbox" id="chkOuterRing" checked />
+              <span class="check-row-text" data-i18n="optOuterRing">Pattern Outer Ring</span>
+              <span class="check-row-tag" data-i18n="tagEngrave">Engrave</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkHangingHole" />
+              <span class="check-row-text" data-i18n="optHangingHole">Ornament Hanging Hole</span>
+              <span class="check-row-tag" data-i18n="tagCut">Cut</span>
+            </label>
+          </div>
+
+          <div class="sub-box" id="holeSubBox" hidden>
+            <div class="row">
+              <div class="field">
+                <div class="field-head-row">
+                  <label for="inpHoleDia" data-i18n="lblHoleDia">Hole Diameter</label>
+                </div>
+                <div class="num-stepper">
+                  <div class="num-input-wrap">
+                    <input type="number" id="inpHoleDia" min="2" max="12" step="0.5" value="4" />
+                    <span class="num-unit" id="holeUnitLabel">mm</span>
+                  </div>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-head-row">
+                  <label data-i18n="lblHoleFit">Pattern Size</label>
+                </div>
+                <div class="seg" id="segHoleFit" role="group">
+                  <button type="button" class="active" data-val="auto" data-i18n="holeFitAuto">Auto</button>
+                  <button type="button" data-val="keep" data-i18n="holeFitKeep">Keep</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sheet & Laser Export (Visible in Basic Mode — unified with 1호기) -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="secLaser">Sheet &amp; Laser Export</span>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblSheetSize">Sheet / Canvas Size</label>
+            <div class="seg" id="segSheet" role="group">
+              <button type="button" class="active" data-val="auto" data-i18n="sheetAuto">Auto</button>
+              <button type="button" data-val="a4">A4</button>
+              <button type="button" data-val="letter" data-i18n="sheetLetter">Letter</button>
+              <button type="button" data-val="custom" data-i18n="sheetCustom">Custom</button>
+            </div>
+          </div>
+
+          <div class="sub-box" id="customSheetBox" hidden>
+            <div class="row">
+              <div class="field">
+                <label for="inpSheetW" data-i18n="lblSheetW">Sheet W</label>
+                <div class="num-stepper">
+                  <div class="num-input-wrap">
+                    <input type="number" id="inpSheetW" min="60" max="1200" step="10" value="300" />
+                    <span class="num-unit" id="sheetWUnitLabel">mm</span>
+                  </div>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="inpSheetH" data-i18n="lblSheetH">Sheet H</label>
+                <div class="num-stepper">
+                  <div class="num-input-wrap">
+                    <input type="number" id="inpSheetH" min="60" max="1200" step="10" value="300" />
+                    <span class="num-unit" id="sheetHUnitLabel">mm</span>
+                  </div>
+                  <button type="button" class="step-btn" data-step="-1" aria-label="Decrease">−</button>
+                  <button type="button" class="step-btn" data-step="1" aria-label="Increase">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field detail-only">
+            <label data-i18n="lblStroke">Cut / Engrave Stroke Width</label>
+            <div class="seg" id="segStroke" role="group">
+              <button type="button" data-val="0.01">0.01mm Hairline</button>
+              <button type="button" data-val="0.1" class="active">0.10mm</button>
+              <button type="button" data-val="0.25">0.25mm</button>
+            </div>
+          </div>
+
+          <div class="check-list">
+            <label class="check-row">
+              <input type="checkbox" id="chkScaleGuide" />
+              <span class="check-row-text" data-i18n="optScaleGuide">30mm / 1&quot; Scale Verification Square</span>
+            </label>
+          </div>
+
+          <div class="layer-legend">
+            <span class="legend-item"><span class="legend-swatch cut"></span><span data-i18n="legendCut">Cut (#FF0000)</span></span>
+            <span class="legend-item"><span class="legend-swatch engrave"></span><span data-i18n="legendEngrave">Engrave / Guide (#0055FF)</span></span>
+          </div>
+        </section>
+
+        <!-- Sidebar Bottom Watermark -->
+        <div class="sidebar-watermark" aria-hidden="true">
+          <svg class="brand-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+          <span>MICRO STUDIO</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Envelope-Flap Preview Trigger -->
+    <div class="mobile-preview-dock">
+      <button type="button" class="mobile-flap-trigger" id="btnMobilePreviewOpen">
+        <span class="mobile-flap-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          <span data-i18n="mobilePreview">Preview Sheet</span>
+        </span>
+      </button>
     </div>
 
-    <!-- Future AdSense / Gumroad slot -->
-    <div class="monetize-box">
-      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
-        Need 30+ Ready-to-Cut Coaster &amp; Wall Art SVGs?
+    <!-- ==================== RIGHT WORKSPACE ==================== -->
+    <main class="workspace">
+      <!-- Mobile Close Flap Bar -->
+      <button type="button" class="mobile-sheet-flap-bar" id="btnMobilePreviewClose">
+        <span class="flap-edit-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          <span data-i18n="mobileBackToEdit">Back to Edit</span>
+        </span>
+      </button>
+
+      <!-- 3-Part Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="tool-group-compact">
+            <button type="button" class="btn btn-reset" id="btnReset" data-i18n="btnReset">Reset</button>
+            <button type="button" class="btn" id="btnSaveJson" data-i18n="btnSave">Save</button>
+            <button type="button" class="btn" id="btnLoadJson" data-i18n="btnLoad">Load</button>
+            <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div class="toolbar-center">
+          <span class="page-info" id="pageInfo">112 × 112 mm · Ø100 mm</span>
+          <span class="bed-badge" id="sheetBadge">Auto Fit</span>
+          <div class="page-pills" id="pagePills"></div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="tool-group-compact">
+            <button type="button" class="btn zoom-btn active" id="btnZoomFit" data-i18n="btnFit">Fit</button>
+            <button type="button" class="btn zoom-btn" id="btnZoom100">100%</button>
+            <button type="button" class="btn icon-only" id="btnZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button type="button" class="btn icon-only" id="btnZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+            <span class="val-tag zoom-tag" id="zoomLabel">100%</span>
+          </div>
+          <span class="divider-v" aria-hidden="true"></span>
+          <button type="button" class="btn primary" id="btnOpenDownload">
+            <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+            <span data-i18n="btnDownload">Download</span>
+          </button>
+        </div>
       </div>
-      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
-        Also try our free <a href="https://micro-svg-tools.kdh8055.workers.dev/" target="_blank" rel="noopener" style="color:#38bdf8;">Laser Cut Box SVG Generator &rarr;</a>
+
+      <!-- Canvas Floating Overflow Warning (Zero Sidebar Layout Jump!) -->
+      <div class="canvas-warn-pill" id="canvasWarnPill" hidden role="alert">
+        <span class="canvas-warn-icon" aria-hidden="true">⚠</span>
+        <span id="canvasWarnMsg"></span>
       </div>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://kdhorizon20.gumroad.com/l/qzcuiq" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
-          Get 30+ Coaster &amp; Wall Art SVGs ($3.99) &rarr;
-        </a>
-        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
-          Tip via PayPal &rarr;
-        </a>
+
+      <!-- Canvas Preview Scroll Area -->
+      <div class="canvas-scroll" id="canvasScroll">
+        <div class="sheet-page" id="sheetPage"></div>
+      </div>
+
+      <!-- Mobile Preview Footer -->
+      <div class="mobile-preview-footer">
+        <div class="mobile-footer-utils">
+          <button type="button" class="btn btn-reset" id="btnMobileReset" data-i18n="btnReset">Reset</button>
+          <button type="button" class="btn" id="btnMobileSave" data-i18n="btnSave">Save</button>
+          <button type="button" class="btn" id="btnMobileLoad" data-i18n="btnLoad">Load</button>
+        </div>
+        <button type="button" class="btn primary mobile-footer-download" id="btnMobileDownload">
+          <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+          <span data-i18n="btnDownload">Download</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== UNIFIED 4-FORMAT DOWNLOAD MODAL (1호기 Laser Cut Box 표준) ==================== -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+      <div class="modal-head">
+        <h2 id="dlModalTitle" data-i18n="dlModalTitle">Download Laser Blueprint</h2>
+        <button type="button" class="modal-close" data-close="downloadModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="scope-banner" id="dlScopeBanner">1 Sheet · Exact 1:1 Real Scale</div>
+
+        <!-- 1. PDF -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlPdfTitle">1. Print-Ready PDF (1:1 Scale)</h3>
+            <span class="mini-badge">Vector 1:1</span>
+          </div>
+          <p data-i18n="dlPdfDesc">1:1 vector PDF. Print at &quot;Actual Size (100%)&quot; or open in Glowforge/AI.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlPdf">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlPdfBtn">Download PDF</span>
+            </button>
+          </div>
+          <div class="status-note" id="pdfStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 2. JPG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlJpgTitle">2. JPG Image (300dpi)</h3>
+            <span class="mini-badge">300 DPI</span>
+          </div>
+          <p data-i18n="dlJpgDesc">300dpi white-background image for sharing or quick reference.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlJpg">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlJpgBtn">Download JPG</span>
+            </button>
+          </div>
+          <div class="status-note" id="jpgStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 3. Editable SVG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgEditTitle">3. Editable Text SVG (Laser Ready)</h3>
+            <span class="mini-badge" id="badgeSvgEdit">mm Vector</span>
+          </div>
+          <p id="svgEditDescEl" data-i18n="svgEditDesc">True mm scale, transparent artboard. Red = Cut · Blue = Engrave.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgEditable">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgEditBtn">Download Editable SVG</span>
+            </button>
+            <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;" data-i18n="btnGetFont">Get Used Free Font (Inter) ↗</a>
+          </div>
+          <div class="status-note" id="svgEditStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 4. Outline Path SVG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgOutlineTitle">4. Outline Path SVG (Zero Missing Fonts)</h3>
+            <span class="mini-badge">100% Vector</span>
+          </div>
+          <p data-i18n="svgOutlineDesc">Text converted to vector paths — opens identically in any laser app.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgOutline">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgOutlineBtn">Download Outline SVG</span>
+            </button>
+          </div>
+          <div class="status-note" id="svgOutlineStatus" style="display:none;"></div>
+        </div>
+
+        <!-- Bonus Conversion Footer -->
+        <div class="modal-promo-footer">
+          <div class="modal-promo-text">
+            <strong data-i18n="modalPromoTitle">Want 30+ Ready-to-Cut Master Designs?</strong><br />
+            <span data-i18n="modalPromoSub">Clean layered coasters &amp; wall art (SVG · AI · PDF · Commercial Use)</span>
+          </div>
+          <div class="modal-promo-links">
+            <a href="https://kdhorizon20.gumroad.com/l/qzcuiq" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="modalPromoBtn">Master Pack →</a>
+            <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="promoPaypal">PayPal ♥</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const MM_PER_IN = 25.4;
-    let unit = "mm";
-
-    const patEl = document.getElementById("pattern");
-    const shapeEl = document.getElementById("shape");
-    const sizeEl = document.getElementById("size");
-    const layersEl = document.getElementById("layers");
-    const ringsEl = document.getElementById("rings");
-    const btnMm = document.getElementById("btnMm");
-    const btnIn = document.getElementById("btnIn");
-    const previewEl = document.getElementById("preview");
-
-    function setUnit(nextUnit) {
-      if (unit === nextUnit) return;
-      const factor = nextUnit === "in" ? (1 / MM_PER_IN) : MM_PER_IN;
-      const val = parseFloat(sizeEl.value);
-      if (!isNaN(val)) {
-        sizeEl.value = (val * factor).toFixed(nextUnit === "in" ? 2 : 1).replace(/\.0$/, "");
-      }
-      unit = nextUnit;
-      btnMm.classList.toggle("active", unit === "mm");
-      btnIn.classList.toggle("active", unit === "in");
-      document.getElementById("lblSize").textContent = `Diameter / Width (${unit === "in" ? "in" : "mm"})`;
-      render();
-    }
-
-    btnMm.addEventListener("click", () => setUnit("mm"));
-    btnIn.addEventListener("click", () => setUnit("in"));
-
-    function toMm(val) {
-      const n = parseFloat(val) || 0;
-      return unit === "in" ? n * MM_PER_IN : n;
-    }
-
-    function buildOuterFrame(cx, cy, r, shape) {
-      if (shape === "circle") {
-        return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" />`;
-      }
-      if (shape === "square") {
-        const s = r * 2;
-        return `<rect x="${(cx - r).toFixed(2)}" y="${(cy - r).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${(r * 0.12).toFixed(2)}" />`;
-      }
-      // hexagon
-      let pts = [];
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI / 3) * i - Math.PI / 6;
-        pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
-      }
-      return `<polygon points="${pts.join(" ")}" />`;
-    }
-
-    function buildPattern(cx, cy, r, pat, count, rings) {
-      const innerR = r * 0.86;
-      let out = [];
-      if (pat === "mandala") {
-        for (let k = 1; k <= rings; k++) {
-          const cr = (innerR / rings) * k;
-          const pr = cr * 0.55;
-          for (let i = 0; i < count; i++) {
-            const ang = (Math.PI * 2 / count) * i + (k % 2 ? Math.PI / count : 0);
-            const px = cx + Math.cos(ang) * (cr * 0.55);
-            const py = cy + Math.sin(ang) * (cr * 0.55);
-            out.push(`<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="${pr.toFixed(2)}" />`);
-          }
-        }
-        out.push(`<circle cx="${cx}" cy="${cy}" r="${innerR.toFixed(2)}" />`);
-      } else if (pat === "spiral") {
-        const total = count * rings * 2;
-        let d = "";
-        for (let i = 0; i < total; i++) {
-          const t = i / total;
-          const ang = i * (Math.PI * 2 / count) * 1.15;
-          const rr = innerR * t;
-          const x = cx + Math.cos(ang) * rr;
-          const y = cy + Math.sin(ang) * rr;
-          d += (i === 0 ? `M ${x.toFixed(2)} ${y.toFixed(2)}` : ` L ${x.toFixed(2)} ${y.toFixed(2)}`);
-        }
-        out.push(`<path d="${d}" />`);
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 / count) * i;
-          out.push(`<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang) * innerR).toFixed(2)}" y2="${(cy + Math.sin(ang) * innerR).toFixed(2)}" />`);
-        }
-      } else if (pat === "hexgrid") {
-        const step = innerR / Math.max(2, rings);
-        const hr = step * 0.48;
-        for (let q = -rings; q <= rings; q++) {
-          for (let s = -rings; s <= rings; s++) {
-            const x = cx + step * (Math.sqrt(3) * q + Math.sqrt(3) / 2 * s) * 0.6;
-            const y = cy + step * (3 / 2 * s) * 0.6;
-            if (Math.hypot(x - cx, y - cy) + hr <= innerR) {
-              let pts = [];
-              for (let i = 0; i < 6; i++) {
-                const a = (Math.PI / 3) * i;
-                pts.push(`${(x + hr * Math.cos(a)).toFixed(2)},${(y + hr * Math.sin(a)).toFixed(2)}`);
-              }
-              out.push(`<polygon points="${pts.join(" ")}" />`);
-            }
-          }
-        }
-      } else {
-        // starburst
-        for (let k = 1; k <= rings; k++) {
-          const cr = (innerR / rings) * k;
-          out.push(`<circle cx="${cx}" cy="${cy}" r="${cr.toFixed(2)}" />`);
-        }
-        for (let i = 0; i < count * 2; i++) {
-          const ang = (Math.PI / count) * i;
-          const rStart = i % 2 === 0 ? innerR * 0.12 : innerR * 0.35;
-          out.push(`<line x1="${(cx + Math.cos(ang) * rStart).toFixed(2)}" y1="${(cy + Math.sin(ang) * rStart).toFixed(2)}" x2="${(cx + Math.cos(ang) * innerR).toFixed(2)}" y2="${(cy + Math.sin(ang) * innerR).toFixed(2)}" />`);
-        }
-      }
-      return out.join("\n    ");
-    }
-
-    function buildSVG() {
-      const size = Math.max(20, toMm(sizeEl.value));
-      const pad = 6;
-      const total = size + pad * 2;
-      const cx = total / 2;
-      const cy = total / 2;
-      const r = size / 2;
-      const pat = patEl.value;
-      const shape = shapeEl.value;
-      const count = Math.max(6, Math.min(36, parseInt(layersEl.value, 10) || 12));
-      const rings = Math.max(1, Math.min(10, parseInt(ringsEl.value, 10) || 4));
-
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${total.toFixed(1)}mm" height="${total.toFixed(1)}mm" viewBox="0 0 ${total.toFixed(1)} ${total.toFixed(1)}">
-  <g id="OUTER_CUT" fill="none" stroke="#ff0000" stroke-width="0.35">
-    ${buildOuterFrame(cx, cy, r, shape)}
-  </g>
-  <g id="ENGRAVE_PATTERN" fill="none" stroke="#0055ff" stroke-width="0.3">
-    ${buildPattern(cx, cy, r, pat, count, rings)}
-  </g>
-</svg>`;
-    }
-
-    function render() {
-      previewEl.innerHTML = buildSVG();
-    }
-
-    [patEl, shapeEl, sizeEl, layersEl, ringsEl].forEach(el => el.addEventListener("input", render));
-    render();
-
-    document.getElementById("dl").addEventListener("click", () => {
-      const svg = buildSVG();
-      const blob = new Blob([svg], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      const sz = Math.round(toMm(sizeEl.value));
-      a.download = `${patEl.value}-${shapeEl.value}-${sz}mm.svg`;
-      a.click();
-    });
-  </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

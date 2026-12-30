@@ -1,0 +1,15 @@
+.git
+.gitignore
+.assetsignore
+wrangler.toml
+README.md
+*.md
+*.py
+*.ps1
+*.zip
+pack-builder*
+gumroad-pack/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
