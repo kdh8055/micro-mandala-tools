@@ -239,8 +239,11 @@
 }
 
 /* 5. Floating Canvas Overflow Warning Pill (Zero Sidebar Layout Jump!) */
-.workspace {
-  position: relative;
+/* Scope position:relative to desktop ONLY so mobile <=960px keeps micro-core's position:fixed preview sheet! */
+@media (min-width: 961px) {
+  .workspace {
+    position: relative;
+  }
 }
 
 .canvas-warn-pill {
