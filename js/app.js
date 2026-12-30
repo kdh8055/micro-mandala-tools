@@ -1089,8 +1089,9 @@
             fontUrlMap,
             onStatus: (m) => setStatus(m, false),
           });
-          setStatus(doneNoteFn(), false);
-          showToast(t('toastDlOk'));
+          const note = doneNoteFn();
+          setStatus(`✓ ${note}`, false);
+          showToast(note);
         } catch (err) {
           setStatus((err && err.message) || t('dlFailed'), true);
         } finally {
